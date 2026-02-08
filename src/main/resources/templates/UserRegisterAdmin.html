@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Inventory Management System</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+    }
+
+    .main-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .main-content {
+      flex: 1 0 auto;
+      padding-top: 80px; /* navbar height */
+      padding-bottom: 70px; /* footer height */
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    .form-scroll-container {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+  <div class="main-wrapper">
+
+    <div class="fixed-topbar" th:replace="fragments/navbarfirst :: navbarfirst"></div>
+
+  
+    <!-- ✅ Main Section -->
+    <main class="container main-content">
+      <h4 class="text-center mb-4">Add New User</h4>
+
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-sm-10">
+          <div class="card shadow p-4 rounded-4 form-scroll-container">
+            <form action="/userregform" th:object="${user}" method="post" >
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control" name="fullname" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Email ID</label>
+                <input type="email" class="form-control" name="email" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Mobile Number</label>
+                <input type="tel" class="form-control" name="mobile" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">City Name</label>
+                <input type="text" class="form-control" name="city" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Aadhar Number</label>
+                <input type="text" class="form-control" name="aadhaar" required>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control" name="password" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ✅ Footer -->
+    <footer>
+      <div th:replace="fragments/footer :: footer"></div>
+    </footer>
+
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

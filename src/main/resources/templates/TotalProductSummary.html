@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Grouped Product Summary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content {
+      flex: 1;
+    }
+
+    .user-table th {
+      background-color: #1e2a78;
+      color: white;
+    }
+
+    .quantity-red {
+      color: red;
+      font-weight: bold;
+    }
+
+    .quantity-yellow {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .quantity-green {
+      color: green;
+      font-weight: bold;
+    }
+
+    .table-container {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #dee2e6;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background-color: #1e2a78;
+      z-index: 1;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 500;
+    }
+
+    .bg-status-red {
+      background-color: #dc3545;
+    }
+
+    .bg-status-yellow {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .bg-status-green {
+      background-color: #28a745;
+    }
+  </style>
+</head>
+
+<body>
+ <div th:replace="fragments/navbar :: navbar"></div>
+  <div class="content">
+    <div class="container mt-5">
+      <h3 class="mb-4 text-center">📦 Grouped Product Summary</h3>
+
+      <div class="table-container">
+        <table class="table table-bordered table-hover user-table mb-0">
+          <thead>
+            <tr>
+              <th>Product Id</th>
+              <th>Product Name</th>
+              <th>Total Quantity</th>
+              <th>Category</th>
+              <th>Price per Unit</th>
+              <th>Added Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr th:each="summary : ${summaryList}"
+                th:classappend="${summary.status == 'Inactive'} ? 'table-danger' :
+                                (${summary.status == 'Alert'} ? 'table-warning' : 'table-success')">
+
+              <td th:text="${summary.id}">1</td>
+              <td th:text="${summary.name}">Product Name</td>
+
+              <td th:text="${summary.totalQuantity}"
+                  th:classappend="${summary.totalQuantity == 0} ? 'quantity-red' :
+                                  (${summary.totalQuantity <= 5} ? 'quantity-yellow' : 'quantity-green')">
+                0
+              </td>
+
+              <td th:text="${summary.category}">Category</td>
+              <td th:text="${summary.price}">100.0</td>
+              <td th:text="${summary.createdDate}">2025-07-25</td>
+
+              <td>
+                <span th:classappend="${summary.totalQuantity == 0} ? 'status-badge bg-status-red' :
+                                       (${summary.totalQuantity <= 5} ? 'status-badge bg-status-yellow' : 'status-badge bg-status-green')"
+                      th:text="${summary.status}">
+                </span>
+              </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(summaryList)}">
+              <td colspan="7" class="text-center text-muted">No Products Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

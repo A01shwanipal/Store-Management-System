@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback Form | IVM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Optional: Custom CSS -->
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-color: #f8f9fa;
+    }
+
+    main {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .form-scroll-container {
+      width: 100%;
+      max-width: 520px;
+      height: 500px; /* Fixed height */
+      overflow-y: auto;
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+
+   
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navbar (Fixed at Top) -->
+  <header>
+    <div th:replace="fragments/navbar :: navbar"></div>
+  </header>
+
+  <!-- ✅ Main Scrollable Form Only -->
+  <main>
+    <div class="form-scroll-container">
+      <h4 class="text-center text-primary fw-bold mb-4">📝 Feedback Form</h4>
+
+      <form th:action="@{/submit-feedback}" method="post">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Full Name</label>
+          <input type="text" class="form-control" name="name" required placeholder="Ashwani Verma">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email</label>
+          <input type="email" class="form-control" name="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Phone</label>
+          <input type="tel" class="form-control" name="phone" placeholder="+91 9876543210">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Feedback Type</label>
+          <select class="form-select" name="type" required>
+            <option selected disabled value="">Select one...</option>
+            <option value="bug">Bug Report</option>
+            <option value="feature">Feature Request</option>
+            <option value="suggestion">Suggestion</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Message</label>
+          <textarea class="form-control" name="message" rows="4" required placeholder="Write your feedback here..."></textarea>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <a th:href="@{/BackTodashbord}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle me-1"></i> Dashboard
+          </a>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-send me-1"></i> Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ✅ Footer (Sticky at Bottom) -->
+ 
+    <div th:replace="fragments/footer :: footer"></div>
+ 
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

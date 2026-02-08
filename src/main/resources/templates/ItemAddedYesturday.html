@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Items Added Yesterday | IVM Admin</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet" />
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet" />
+<style>
+html, body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	font-family: 'Segoe UI', sans-serif;
+	background-color: #f1f5f9;
+}
+
+.fixed-topbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1030;
+}
+
+main {
+	flex: 1;
+	overflow-y: auto;
+	padding: 120px 20px 80px 20px;
+	/* Top padding for navbar, bottom for footer */
+}
+
+footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background-color: #1e2a78;
+	color: #fff;
+	text-align: center;
+	padding: 12px 0;
+	z-index: 1030;
+}
+
+footer a {
+	color: #ffc107;
+	text-decoration: none;
+}
+
+footer a:hover {
+	text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+	<!-- ✅ Fixed Navbar -->
+	<div class="fixed-topbar">
+		<nav class="navbar"
+			style="background: linear-gradient(to right, #1e2a78, #3a47d5); padding: 1rem 1.5rem;">
+			<div class="container-fluid">
+				<span class="navbar-brand fw-bold text-white fs-4">Items
+					Added Yesterday</span>
+				<div class="ms-auto d-flex align-items-center gap-3">
+					<a href="/BackTodashbord" class="btn btn-warning"> <i
+						class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard
+					</a> <i class="bi bi-bell-fill text-white fs-5"></i> <i
+						class="bi bi-person-circle text-white fs-4"></i>
+				</div>
+			</div>
+		</nav>
+	</div>
+
+	<!-- ✅ Main Content Scrollable -->
+	<main class="container">
+
+		<!-- Filter/Search Bar -->
+		<div class="bg-white p-4 rounded shadow-sm mb-4">
+			<div class="row g-3">
+				<div class="col-md-4">
+					<input type="text" class="form-control"
+						placeholder="Search by product or user" />
+				</div>
+				<div class="col-md-3">
+					<select class="form-select">
+						<option selected disabled>Filter by Category</option>
+						<option value="electronics">Electronics</option>
+						<option value="stationery">Stationery</option>
+					</select>
+				</div>
+				<div class="col-md-3">
+					<select class="form-select">
+						<option selected disabled>Filter by Status</option>
+						<option value="active">Active</option>
+						<option value="inactive">Inactive</option>
+					</select>
+				</div>
+				<div class="col-md-2">
+					<button class="btn btn-warning w-100">Search</button>
+				</div>
+			</div>
+		</div>
+
+		
+	<table class="table table-bordered table-hover align-middle text-center">
+		<thead class="bg-success text-white">
+			<tr>
+				<th>#ID</th>
+				<th>Item Name</th>
+				<th>Category</th>
+				<th>Added By</th>
+				<th>Quantity</th>
+				<th>Added On</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+
+		<tbody>
+			<tr th:each="item : ${productList}">
+				<td th:text="${item.id}">ID</td>
+				<td th:text="${item.name}">Name</td>
+				<td th:text="${item.category}">Category</td>
+				<td th:text="${item.addedBy}">User</td>
+				<td th:text="${item.quantity}">Qty</td>
+				<td th:text="${item.addedOn}">Date</td>
+				<td>
+					<div class="d-flex justify-content-center gap-2">
+						
+						<i class="bi bi-pencil-square text-primary" title="Edit" role="button"></i>
+						<i class="bi bi-trash-fill text-danger" title="Delete" role="button"></i>
+					</div>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+
+	</main>
+
+	<!-- ✅ Fixed Footer -->
+	<footer>
+		<div th:replace="fragments/footer :: footer"></div>
+	</footer>
+
+</body>
+</html>

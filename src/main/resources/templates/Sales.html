@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Sell Products - IVM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #dde3ed;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding-top: 70px; /* space for fixed navbar */
+      padding-bottom: 70px; /* space for footer */
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #f1f1f1;
+      padding: 10px 0;
+      text-align: center;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .form-section {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      margin: 20px auto;
+      max-height: 70vh; /* scroll area height */
+      overflow-y: auto;
+    }
+
+    .product-block {
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+    }
+
+    .btn-submit {
+      background-color: #1E2A78;
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background-color: #162062;
+    }
+
+    label {
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Fragment (Fixed) -->
+  <header>
+    <div th:replace="fragments/navbar :: navbar"></div>
+  </header>
+
+  <!-- Main Form -->
+  <main class="container">
+    <div class="form-section">
+      <h3 class="text-center text-primary mb-4">Sell Multiple Products</h3>
+
+      <form action="/salesform" method="post">
+        <div id="productRows">
+          <div class="product-block">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label>Product Name</label>
+                <input type="text" name="productName" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Category</label>
+                <select name="category" class="form-select" required>
+                  <option value="">-- Select Category --</option>
+                  <option value="Household">Household</option>
+                  <option value="Kitchen">Kitchen</option>
+                  <option value="Spices">Spices</option>
+                  <option value="Grocery">Grocery</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Stationery">Stationery</option>
+                  <option value="Cleaning">Cleaning</option>
+                  <option value="Hardware">Hardware</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label>Quantity</label>
+                <input type="number" name="quantity" class="form-control" required min="1">
+              </div>
+              <div class="col-md-4">
+                <label>Unit Price (₹)</label>
+                <input type="number" name="price" class="form-control" required min="0">
+              </div>
+              <div class="col-md-4">
+                <label>Product Code</label>
+                <input type="text" name="productCode" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="text-end">
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeRow(this)">🗑 Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Another Product -->
+        <div class="mb-4">
+          <button type="button" class="btn btn-secondary" onclick="addRow()">+ Add Another Product</button>
+        </div>
+
+        <!-- Sold By -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label>Sold By</label>
+            <input type="text" class="form-control" name="soldBy" value="${sessionAtribute.userCode}" required>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-end">
+          <button type="submit" class="btn btn-submit px-4">Submit Sale</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer Fragment (Static at bottom) -->
+  <footer>
+    <div th:replace="fragments/footer :: footer"></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function addRow() {
+      const original = document.querySelector('.product-block');
+      const clone = original.cloneNode(true);
+      clone.querySelectorAll('input').forEach(input => input.value = '');
+      clone.querySelector('select').selectedIndex = 0;
+      document.getElementById('productRows').appendChild(clone);
+    }
+
+    function removeRow(btn) {
+      const blocks = document.querySelectorAll('.product-block');
+      if (blocks.length > 1) {
+        btn.closest('.product-block').remove();
+      }
+    }
+  </script>
+</body>
+</html>

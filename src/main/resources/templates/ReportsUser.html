@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Report | IVM Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      background: linear-gradient(to right, #1e2a78, #3a47d5);
+      padding: 1rem 1.5rem;
+    }
+
+    .navbar-brand {
+      color: white;
+      font-weight: bold;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      height: calc(100vh - 80px);
+      width: 250px;
+      background: linear-gradient(to bottom, #1f2867, #27293e);
+      color: white;
+      padding: 20px 15px;
+      overflow-y: auto;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin: 18px 0;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .sidebar a:hover {
+      background-color: #ffc107;
+      color: #1e2a78;
+    }
+
+    .content-area {
+      margin-left: 250px;
+      padding: 100px 30px 30px 30px;
+    }
+
+    .table-wrapper {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .table thead {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .table td,
+    .table th {
+      vertical-align: middle;
+    }
+
+    footer {
+      margin-left: 250px;
+      background-color: #1e2a78;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar Fragment -->
+  <div th:replace="fragments/navbar :: navbar"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/reportdashbord"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="Inventryreport"><i class="bi bi-box-seam me-2"></i>Inventory Reports</a>
+    <a href="Generate_report"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a>
+    <a href="/reportlogout"><i class="bi bi-box-arrow-left me-2"></i>Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-area">
+    <div class="row mb-4">
+      <!-- Summary Cards -->
+      <div class="col-md-3">
+        <div onclick="loadTable('TotalStock')" class="card text-white" style="cursor:pointer; background: linear-gradient(45deg, #3a47d5, #1e2a78);">
+          <div class="card-body text-center p-2">
+            <h6 class="mb-1">Total Items</h6>
+            <h5 class="mb-0" th:text="${totalproduct}">125</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div onclick="loadTable('InStock')" class="card text-white" style="cursor:pointer; background: linear-gradient(45deg, #28a745, #218838);">
+          <div class="card-body text-center p-2">
+            <h6 class="mb-1">In Stock</h6>
+            <h5 class="mb-0" th:text="${InStockProduct != null ? InStockProduct : 0}">10</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div onclick="loadTable('LowStock')" class="card text-white" style="cursor:pointer; background: linear-gradient(45deg, #ffc107, #e0a800);">
+          <div class="card-body text-center p-2">
+            <h6 class="mb-1">Low Stock</h6>
+            <h5 class="mb-0" th:text="${LowStockProduct != null ? LowStockProduct : 0}">5</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div onclick="loadTable('OutOfStock')" class="card text-white" style="cursor:pointer; background: linear-gradient(45deg, #dc3545, #c82333);">
+          <div class="card-body text-center p-2">
+            <h6 class="mb-1">Out of Stock</h6>
+            <h5 class="mb-0" th:text="${outOfStockProduct != null ? outOfStockProduct : 0}">4</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-4 rounded shadow-sm mb-3">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Search by item name">
+        </div>
+        <div class="col-md-3">
+          <input type="date" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <input type="date" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-primary w-100" title="Filter Table"><i class="bi bi-search"></i> Filter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Buttons -->
+    <div class="mb-3 text-end">
+      <button id="exportExcelBtn" class="btn btn-outline-success me-2" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+      <button id="exportPdfBtn" class="btn btn-outline-danger me-2" title="Export to PDF"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+      <button id="printBtn" class="btn btn-outline-primary" title="Print Report"><i class="bi bi-printer"></i> Print</button>
+    </div>
+
+    <!-- Table Container -->
+    <div class="bg-white p-4 rounded shadow-sm">
+      <h5 class="mb-3">Detailed Inventory Report</h5>
+      <div class="table-wrapper" id="table-container"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div th:replace="fragments/footer :: footer"></div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    function loadTable(type) {
+      fetch(`/api/products/${type}`)
+        .then(response => response.text())
+        .then(html => {
+          document.getElementById('table-container').innerHTML = html;
+        })
+        .catch(err => console.error('Error loading table:', err));
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadTable('InStock');
+    });
+
+    document.getElementById('exportExcelBtn').addEventListener('click', function () {
+      const table = document.querySelector('#table-container table');
+      if (!table) return alert("No table found");
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.table_to_sheet(table);
+      XLSX.utils.book_append_sheet(wb, ws, 'Inventory');
+      XLSX.writeFile(wb, 'inventory_report.xlsx');
+    });
+
+    document.getElementById('exportPdfBtn').addEventListener('click', function () {
+      const table = document.querySelector('#table-container table');
+      if (!table) return alert("No table found");
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.autoTable({ html: table });
+      doc.save('inventory_report.pdf');
+    });
+
+    document.getElementById('printBtn').addEventListener('click', function () {
+      const tableHTML = document.querySelector('#table-container').innerHTML;
+      if (!tableHTML) return alert("No table found");
+      const printWindow = window.open('', '', 'width=900,height=650');
+      printWindow.document.write(`
+        <html>
+        <head>
+          <title>Print Inventory Report</title>
+          <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+          <style>
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #000; padding: 8px; }
+          </style>
+        </head>
+        <body>
+          <h4 class="text-center mt-3">Inventory Report</h4>
+          <div class="container">${tableHTML}</div>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+      printWindow.print();
+    });
+  </script>
+</body>
+</html>

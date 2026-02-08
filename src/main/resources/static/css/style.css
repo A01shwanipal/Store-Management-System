@@ -1,0 +1,89 @@
+@charset "UTF-8";
+
+body {
+	font-family: 'Segoe UI', sans-serif;
+	background-color: #f8f9fa;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+	background-color: #1E2A78;
+	color: #fff;
+}
+
+.sidebar a {
+	color: #fff;
+	padding: 12px 20px;
+	display: block;
+	text-decoration: none;
+}
+
+.sidebar a:hover, .sidebar .active {
+	background-color: #3949ab;
+}
+
+/* ⬆️  Desktop: make sidebar fixed & reserve space */
+@media ( min-width : 768px) {
+	.sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		width: 240px;
+		padding-top: 20px;
+	}
+	main.main-content {
+		margin-left: 240px;
+	}
+}
+
+/* ---------------- Cards & Quick Actions ---------------- */
+.card-summary {
+	border-radius: 12px;
+	color: #fff;
+}
+
+.card-products {
+	background-color: #007bff;
+}
+
+.card-stock {
+	background-color: #dc3545;
+}
+
+.card-orders {
+	background-color: #28a745;
+}
+
+.card-notify {
+	background-color: #ffc107;
+	color: #000;
+}
+
+.quick-card {
+	border-radius: 12px;
+	transition: transform 0.2s;
+	cursor: pointer;
+}
+
+.quick-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+/* 🔶 Custom Logout Button Style */
+.custom-logout-btn {
+	color: #fff;
+	border: 1px solid #ffc107; /* warm yellow border */
+	background-color: transparent;
+	transition: all 0.3s ease;
+}
+
+.custom-logout-btn:hover {
+	background-color: #ffc107; /* Bootstrap warning color */
+	color: #000; /* dark text on yellow */
+	border-color: #ffc107;
+}
+
+/* ---------------- Footer ---------------- */
+
+

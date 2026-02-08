@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IVM Dashboard</title>
+
+<!-- Bootstrap CSS + Icons -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+	rel="stylesheet">
+
+
+<style>
+body {
+	font-family: 'Segoe UI', sans-serif;
+	background-color: #f8f9fa;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+	background-color: #1E2A78;
+	color: #fff;
+}
+
+.sidebar a {
+	color: #fff;
+	padding: 12px 20px;
+	display: block;
+	text-decoration: none;
+}
+
+.sidebar a:hover, .sidebar .active {
+	background-color: #3949ab;
+}
+
+/* ⬆️  Desktop: make sidebar fixed & reserve space */
+@media ( min-width : 768px) {
+	.sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		width: 240px;
+		padding-top: 20px;
+	}
+	main.main-content {
+		margin-left: 240px;
+	}
+}
+
+/* ---------------- Cards & Quick Actions ---------------- */
+.card-summary {
+	border-radius: 12px;
+	color: #fff;
+}
+
+.card-products {
+	background-color: #007bff;
+}
+
+.card-stock {
+	background-color: #dc3545;
+}
+
+.card-orders {
+	background-color: #28a745;
+}
+
+.card-notify {
+	background-color: #ffc107;
+	color: #000;
+}
+
+.quick-card {
+	border-radius: 12px;
+	transition: transform 0.2s;
+	cursor: pointer;
+}
+
+.quick-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+/* 🔶 Custom Logout Button Style */
+.custom-logout-btn {
+	color: #fff;
+	border: 1px solid #ffc107; /* warm yellow border */
+	background-color: transparent;
+	transition: all 0.3s ease;
+}
+
+.custom-logout-btn:hover {
+	background-color: #ffc107; /* Bootstrap warning color */
+	color: #000; /* dark text on yellow */
+	border-color: #ffc107;
+}
+
+/* ---------------- Footer ---------------- */
+</style>
+
+</head>
+
+<body>
+
+	<div class="d-flex flex-column flex-md-row">
+
+		<!-- Sidebar -->
+
+		<aside class="sidebar flex-shrink-0">
+			<div class="text-center mb-4 pt-md-3">
+				<h4>WellCome</h4>
+			</div>
+			<a class="active" href="Dashbord"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a> 
+			 <a href="#"><i class="bi bi-boxes me-2"></i>Inventory</a>
+			 <a href="/userProfile"><i class="bi bi-person-lines-fill me-2"></i>Profile</a>
+			  <a href="NewInventoryUser"><i class="bi bi-box-arrow-right me-2"></i>New Inventory</a>
+			<a href="/ViewallProduct"><i class="bi bi-box-arrow-right me-2"></i>View All Products</a>
+			 <a	href="/userReport"><i class="bi bi-file-earmark-text me-2"></i>Reports</a>
+			<a href="/userhelp"><i class="bi bi-file-earmark-text me-2"></i>Help</a>
+			<a href="/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+		</aside>
+
+
+		<!-- ================== Main Content ================== -->
+		<main class="main-content flex-grow-1 p-3">
+			<!-- Top Navbar  -->
+			<div th:replace="fragments/navbar :: navbar"></div>
+
+			<section class="bg-light p-3 rounded mb-4">
+				<h4 class="mb-3">Dashboard Summary</h4>
+				<div class="row g-3"></div>
+			</section>
+
+
+			<div class="row g-3 mb-4">
+				<!-- Low Stock -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="/LowStockProductList"
+							class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-exclamation-triangle fs-1 text-danger me-3"></i>
+								<div>
+									<h6 class="mb-0">Low Stock</h6>
+									<small class="text-muted"
+										th:text="'Items below min: ' + (${LowStockProduct != null ? LowStockProduct : 0})">
+										0 items below min </small> <br /> <small class="text-muted">Check
+										inventory</small>
+								</div>
+
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<!-- In Stock -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="InStockProductList"
+							class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-box-seam fs-1 text-success me-3"></i>
+
+								<div>
+									<h6 class="mb-0">In Stock</h6>
+									<small class="text-muted"
+										th:text="'Available in stock: ' + (${InStockProduct != null ? InStockProduct : 0})">
+										Available in stock: 0 </small><br /> <small class="text-muted">Ready
+										for use</small>
+								</div>
+
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<!-- Out of Stock -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="/OutOfStockProductList"
+							class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-x-circle fs-1 text-warning me-3"></i>
+								<div>
+									<h6 class="mb-0">Out of Stock</h6>
+									<small class="text-muted"
+										th:text="'Out of stock items: ' + (${outOfStockProduct != null ? outOfStockProduct : 0})">
+										Out of stock items: 0 </small><br /> <small class="text-muted">Please
+										restock soon</small>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<!-- Total Stock -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="/TotalStockProductList"
+							class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-database fs-1 text-primary me-3"></i>
+								<div>
+									<h6 class="mb-0">Total Stock</h6>
+									<small class="text-muted"
+										th:text="'Total products in system: ' + (${totalproduct != null ? totalproduct : 0})">
+										Total products in system: 0 </small><br /> <small class="text-muted">Includes
+										all stock types</small>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+
+				<!-- Last Activity -->
+<!-- 				<div class="col-sm-6 col-lg-3"> -->
+<!-- 					<div class="card shadow-sm border-0 h-100"> -->
+<!-- 						<a href="#" class="text-decoration-none text-dark d-block"> -->
+<!-- 							<div class="card-body d-flex align-items-center"> -->
+<!-- 								<i class="bi bi-clock-history fs-1 text-primary me-3"></i> -->
+<!-- 								<div> -->
+<!-- 									<h6 class="mb-0">Last Activity</h6> -->
+<!-- 									<small class="text-muted">5x Mouse added</small><br /> <small -->
+<!-- 										class="text-muted">2 hours ago</small> -->
+<!-- 								</div> -->
+<!-- 							</div> -->
+<!-- 						</a> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
+
+<!-- 				Pending Requests -->
+<!-- 				<div class="col-sm-6 col-lg-3"> -->
+<!-- 					<div class="card shadow-sm border-0 h-100"> -->
+<!-- 						<a href="#" class="text-decoration-none text-dark d-block"> -->
+<!-- 							<div class="card-body d-flex align-items-center"> -->
+<!-- 								<i class="bi bi-hourglass-split fs-1 text-warning me-3"></i> -->
+<!-- 								<div> -->
+<!-- 									<h6 class="mb-0">Pending Requests</h6> -->
+<!-- 									<small class="text-muted">3 items waiting</small><br /> <small -->
+<!-- 										class="text-muted">Approval needed</small> -->
+<!-- 								</div> -->
+<!-- 							</div> -->
+<!-- 						</a> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
+
+<!-- 				Approved Items -->
+<!-- 				<div class="col-sm-6 col-lg-3"> -->
+<!-- 					<div class="card shadow-sm border-0 h-100"> -->
+<!-- 						<a href="#" class="text-decoration-none text-dark d-block"> -->
+<!-- 							<div class="card-body d-flex align-items-center"> -->
+<!-- 								<i class="bi bi-check2-circle fs-1 text-success me-3"></i> -->
+<!-- 								<div> -->
+<!-- 									<h6 class="mb-0">Approved Items</h6> -->
+<!-- 									<small class="text-muted">22 items</small><br /> <small -->
+<!-- 										class="text-muted">In inventory</small> -->
+<!-- 								</div> -->
+<!-- 							</div> -->
+<!-- 						</a> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
+
+<!-- 				Downloads -->
+<!-- 				<div class="col-sm-6 col-lg-3"> -->
+<!-- 					<div class="card shadow-sm border-0 h-100"> -->
+<!-- 						<a href="#" class="text-decoration-none text-dark d-block"> -->
+<!-- 							<div class="card-body d-flex align-items-center"> -->
+<!-- 								<i class="bi bi-download fs-1 text-info me-3"></i> -->
+<!-- 								<div> -->
+<!-- 									<h6 class="mb-0">Downloads</h6> -->
+<!-- 									<small class="text-muted">5 reports</small><br /> <small -->
+<!-- 										class="text-muted">Last: 2Jul.pdf</small> -->
+<!-- 								</div> -->
+<!-- 							</div> -->
+<!-- 						</a> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
+
+
+				<!-- Notifications -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="#" class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-bell-fill fs-1 text-secondary me-3"></i>
+								<div>
+									<h6 class="mb-0">Notifications</h6>
+									<small class="text-muted">3 alerts today</small><br /> <small
+										class="text-muted">Check updates</small>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<!-- Sales Product -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="sales" class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-cart-check fs-1 text-primary me-3"></i>
+								<!-- 🛒 Changed Icon -->
+								<div>
+									<h6 class="mb-0">Sales Product</h6>
+									<small class="text-muted">4 pending approvals</small><br /> <small
+										class="text-muted">Track status</small>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+
+				<!-- Usage Summary -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="#" class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-bar-chart-line fs-1 text-success me-3"></i>
+								<div>
+									<h6 class="mb-0">Usage Summary</h6>
+									<small class="text-muted">12 items borrowed</small><br /> <small
+										class="text-muted">Last: Laptop</small>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<!-- Payment -->
+				<div class="col-sm-6 col-lg-3">
+					<div class="card shadow-sm border-0 h-100">
+						<a href="#" class="text-decoration-none text-dark d-block">
+							<div class="card-body d-flex align-items-center">
+								<i class="bi bi-wallet2 fs-1 text-warning me-3"></i>
+								<!-- 💰 Changed Icon -->
+								<div>
+									<h6 class="mb-0">Payment</h6>
+									<small class="text-muted">2 transactions done</small><br /> <small
+										class="text-muted">Today</small>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+
+
+
+
+				<h4 class="mt-5 mb-3">Quick Actions</h4>
+
+				<div class="row g-3">
+
+					<!-- Add Product -->
+					<div class="col-6 col-md-2">
+						<a href="/Select_Product_Add" class="text-decoration-none">
+							<div
+								class="card quick-card text-center p-3 shadow-sm border-0 rounded-4 hover-scale">
+								<i class="bi bi-plus-circle fs-2 text-primary mb-2"></i>
+								<h6 class="mb-0 small">Add Product</h6>
+							</div>
+						</a>
+					</div>
+
+					<!-- View Inventory -->
+					<div class="col-6 col-md-2">
+						<a href="/ViewInventryUser" class="text-decoration-none">
+							<div
+								class="card quick-card text-center p-3 shadow-sm border-0 rounded-4 hover-scale">
+								<i class="bi bi-boxes fs-2 text-success mb-2"></i>
+								<h6 class="mb-0 small">View Inventory</h6>
+							</div>
+						</a>
+					</div>
+
+					<!-- Generate Report -->
+					<div class="col-6 col-md-2">
+						<a href="/GenerateReport" class="text-decoration-none">
+							<div
+								class="card quick-card text-center p-3 shadow-sm border-0 rounded-4 hover-scale">
+								<i class="bi bi-file-earmark-bar-graph fs-2 text-warning mb-2"></i>
+								<h6 class="mb-0 small">Generate Report</h6>
+							</div>
+						</a>
+					</div>
+
+					<!-- Profile -->
+					<div class="col-6 col-md-2">
+						<a href="/userProfile" class="text-decoration-none">
+							<div
+								class="card quick-card text-center p-3 shadow-sm border-0 rounded-4 hover-scale">
+								<i class="bi bi-person-lines-fill fs-2 text-danger mb-2"></i>
+								<h6 class="mb-0 small">Profile</h6>
+							</div>
+						</a>
+					</div>
+
+					<!-- Track History -->
+					<div class="col-6 col-md-2">
+						<a href="/productsummary" class="text-decoration-none">
+							<div
+								class="card quick-card text-center p-3 shadow-sm border-0 rounded-4 hover-scale">
+								<i class="bi bi-clock-history fs-2 text-info mb-2"></i>
+								<h6 class="mb-0 small">Track History</h6>
+							</div>
+						</a>
+					</div>
+
+					<!-- Submit Feedback -->
+					<div class="col-6 col-md-2">
+						<a href="#" class="text-decoration-none">
+							<div
+								class="card quick-card text-center p-3 shadow-sm border-0 rounded-4 hover-scale">
+								<i class="bi bi-chat-dots fs-2 text-secondary mb-2"></i>
+								<h6 class="mb-0 small">Feedback</h6>
+							</div>
+						</a>
+					</div>
+
+				</div>
+
+
+
+				<!-- Footer -->
+				<footer> </footer>
+		</main>
+	</div>
+
+	<!-- Bootstrap JS Bundle -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

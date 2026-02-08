@@ -1,0 +1,35 @@
+<!-- fragments/product_table.html -->
+<div th:fragment="productTable">
+	<div class="table-responsive">
+		<table
+			class="table table-bordered table-hover align-middle user-table">
+			<thead style="background-color: green;">
+				<tr>
+					<th>Product Code</th>
+					<th>Name</th>
+					<th>Category</th>
+					<th>Quantity</th>
+					<th>Price per unit</th>
+					<th>Added On</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody th:if="${products != null}">
+				<tr th:each="product : ${products}">
+					<td th:text="${product.id}">Product Id</td>
+					<td th:text="${product.name}">Name</td>
+					<td th:text="${product.category}">Category</td>
+					<td th:text="${product.totalQuantity}">Quantity</td>
+					<td th:text="${product.price}">Price</td>
+					<td	th:text="${#temporals.format(product.createdDate, 'dd-MM-yyyy')}">Date</td>
+					<td><span	th:classappend="${product.totalQuantity == 0} ? 'bg-danger' : (${product.totalQuantity <= 5} ? 'bg-warning' : 'bg-success')"
+						class="badge text-white"> <span
+						th:text="${product.totalQuantity == 0 ? 'Out of Stock' : (product.totalQuantity <= 5 ? 'Low Stock' : 'In Stock')}">Status</span>
+					</span></td>
+				</tr>
+
+			</tbody>
+		</table>
+	</div>
+</div>
+
